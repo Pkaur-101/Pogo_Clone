@@ -1,0 +1,113 @@
+.page { min-height: 100vh; }
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 32px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo { display: flex; align-items: center; gap: 10px; }
+.logoIcon { font-size: 1.8rem; animation: float 3s ease-in-out infinite; }
+.logoText { font-family: var(--font-display); font-size: 1.8rem; color: var(--accent); letter-spacing: 1px; }
+
+.playerBadge { display: flex; align-items: center; gap: 10px; }
+.levelPill {
+  background: var(--accent);
+  color: #111;
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+.playerName { font-weight: 700; color: var(--text2); }
+
+.main { max-width: 900px; margin: 0 auto; padding: 32px 20px; }
+
+.xpSection { margin-bottom: 40px; animation: slideUp 0.4s ease both; }
+.xpInfo { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.9rem; font-weight: 600; }
+.xpNext { color: var(--text2); }
+.xpBarBg { height: 10px; background: var(--bg3); border-radius: 50px; overflow: hidden; }
+.xpBarFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), #ffaa00);
+  border-radius: 50px;
+  transition: width 0.6s cubic-bezier(.4,0,.2,1);
+  box-shadow: 0 0 10px rgba(247,201,72,0.5);
+}
+
+.section { margin-bottom: 48px; animation: slideUp 0.5s ease both; }
+.sectionTitle { font-family: var(--font-display); font-size: 1.4rem; color: var(--text); margin-bottom: 16px; letter-spacing: 0.5px; }
+
+.gameGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 600px) { .gameGrid { grid-template-columns: 1fr; } }
+
+.gameCard {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.gameCard:hover { transform: translateY(-4px); border-color: var(--game-color); }
+
+.gameEmoji { font-size: 2.5rem; animation: float 4s ease-in-out infinite; }
+.gameTitle { font-family: var(--font-display); font-size: 1.4rem; color: var(--game-color); }
+.gameDesc { font-size: 0.9rem; color: var(--text2); line-height: 1.5; }
+.bestScore { font-size: 0.85rem; font-weight: 700; color: var(--accent); }
+.playBtn {
+  margin-top: 8px;
+  background: var(--game-color);
+  color: #111;
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  transition: opacity 0.15s, transform 0.15s;
+}
+.playBtn:hover { opacity: 0.88; transform: scale(1.04); }
+
+.challengeList { display: flex; flex-direction: column; gap: 10px; }
+.challenge {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  transition: border-color 0.2s;
+}
+.challengeDone { border-color: var(--green); background: rgba(87,227,137,0.05); }
+.challengeIcon { font-size: 1.2rem; }
+.challengeLabel { flex: 1; font-weight: 600; font-size: 0.95rem; }
+.doneTag { background: var(--green); color: #111; font-size: 0.75rem; font-weight: 800; padding: 3px 10px; border-radius: 50px; }
+
+.badgeGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 14px; }
+.badge {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  transition: transform 0.2s;
+}
+.badgeEarned { border-color: var(--accent); animation: glow 2.5s ease-in-out infinite; }
+.badgeLocked { opacity: 0.45; }
+.badgeIcon { font-size: 2rem; }
+.badgeName { font-size: 0.78rem; font-weight: 700; color: var(--text); }
+.badgeXP { font-size: 0.72rem; color: var(--accent); font-weight: 600; }

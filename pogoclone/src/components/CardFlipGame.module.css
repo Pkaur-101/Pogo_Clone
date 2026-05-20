@@ -1,0 +1,115 @@
+.page { min-height: 100vh; display: flex; flex-direction: column; }
+
+.header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+}
+.title { font-family: var(--font-display); font-size: 1.5rem; color: var(--accent3); }
+.statsRow { display: flex; gap: 10px; }
+.statPill {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.timerBar { height: 5px; background: var(--bg3); }
+.timerFill { height: 100%; transition: width 1s linear, background 0.3s; }
+
+.pickScreen {
+  flex: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 28px;
+}
+.pickDesc { font-size: 1.1rem; color: var(--text2); font-weight: 600; }
+.diffGrid { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+.diffCard {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px 40px;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  transition: border-color 0.2s, transform 0.2s;
+  min-width: 160px;
+}
+.diffCard:hover { border-color: var(--diff-color); transform: translateY(-4px); }
+.diffIcon { font-size: 2.5rem; }
+.diffLabel { font-family: var(--font-display); font-size: 1.6rem; color: var(--diff-color); }
+.diffInfo { font-size: 0.85rem; color: var(--text2); font-weight: 600; }
+
+.deckWrap {
+  flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px;
+}
+.deck {
+  display: grid; gap: 10px;
+  max-width: 420px; width: 100%;
+}
+
+.card {
+  aspect-ratio: 0.75;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  perspective: 600px;
+}
+.cardInner {
+  width: 100%; height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(.4,0,.2,1);
+  border-radius: 10px;
+}
+.flipped .cardInner { transform: rotateY(180deg); }
+
+.cardFront, .cardBack {
+  position: absolute; inset: 0;
+  border-radius: 10px;
+  backface-visibility: hidden;
+  display: flex; align-items: center; justify-content: center;
+  font-size: clamp(1.4rem, 5vw, 2rem);
+}
+.cardFront {
+  background: var(--bg3);
+  border: 2px solid var(--border);
+}
+.cardBack {
+  background: var(--card);
+  border: 2px solid var(--accent3);
+  transform: rotateY(180deg);
+}
+.matched .cardBack {
+  border-color: var(--green);
+  background: rgba(87,227,137,0.1);
+  box-shadow: 0 0 14px rgba(87,227,137,0.3);
+}
+
+.overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center; z-index: 100;
+}
+.modal {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  padding: 40px 48px;
+  text-align: center;
+  display: flex; flex-direction: column; gap: 14px; align-items: center;
+  animation: pop 0.4s ease both;
+  max-width: 380px; width: 90%;
+}
+.modalEmoji { font-size: 3rem; }
+.modal h2 { font-family: var(--font-display); font-size: 2rem; }
+.finalScore { font-size: 3rem; font-weight: 800; color: var(--accent3); font-family: var(--font-display); }
+.statLine { font-size: 0.9rem; color: var(--text2); font-weight: 600; }
+.badgeToast {
+  background: rgba(78,205,196,0.15); border: 1px solid var(--accent3);
+  border-radius: 10px; padding: 10px 18px;
+  font-weight: 700; font-size: 0.9rem; color: var(--accent3);
+}
+.modalBtns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
